@@ -223,7 +223,10 @@ class CloudinaryStreamWrapper implements StreamWrapperInterface {
       $data[$this->uri] = $request->getBody();
     }
     catch (\Exception $e) {
-      Error::logException(\Drupal::logger('cloudinary_stream_wrapper'), $e);
+      \Drupal\Component\Utility\DeprecationHelper::backwardsCompatibleCall(
+        \Drupal::VERSION, '10.1.0', fn() => \Drupal\Core\Utility\Error::logException(
+        \Drupal::logger('cloudinary_stream_wrapper'), $e), fn() => watchdog_exception('cloudinary_stream_wrapper', $e)
+      );
     }
 
     return $data[$this->uri];
