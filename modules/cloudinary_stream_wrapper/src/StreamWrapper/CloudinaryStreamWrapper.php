@@ -2,7 +2,7 @@
 namespace Drupal\cloudinary_stream_wrapper\StreamWrapper;
 
 // These classes are used to implement a stream wrapper class.
-use Cloudinary\Api\Admin\AdminApi;
+use Drupal\Core\Utility\Error;
 use Cloudinary\Asset\Media;
 use Cloudinary\Configuration\Configuration;
 use Drupal\Core\StreamWrapper\StreamWrapperInterface;
@@ -223,7 +223,10 @@ class CloudinaryStreamWrapper implements StreamWrapperInterface {
       $data[$this->uri] = $request->getBody();
     }
     catch (\Exception $e) {
-      watchdog_exception('cloudinary_stream_wrapper', $e);
+      \Drupal\Component\Utility\DeprecationHelper::backwardsCompatibleCall(
+        \Drupal::VERSION, '10.1.0', fn() => \Drupal\Core\Utility\Error::logException(
+        \Drupal::logger('cloudinary_stream_wrapper'), $e), fn() => watchdog_exception('cloudinary_stream_wrapper', $e)
+      );
     }
 
     return $data[$this->uri];
