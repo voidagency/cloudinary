@@ -2,7 +2,7 @@ name: 'Cloudinary SDK'
 description: 'The module provides a library of Cloudinary PHP SDK for developers working with Cloudinary service.'
 package: Cloudinary
 type: module
-core_version_requirement: ^10.3 || ^11
+core_version_requirement: ^9.3 || ^10
 configure: cloudinary_sdk.settings
 dependencies:
   - cloudinary:cloudinary

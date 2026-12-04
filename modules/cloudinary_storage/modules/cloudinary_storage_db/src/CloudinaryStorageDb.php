@@ -47,9 +47,10 @@ class CloudinaryStorageDb extends CloudinaryStorage {
   protected function deleteFolder($public_id) {
     // Only remove file and folder resource in this folder.
     // Cloudinary can not delete folder, parent folder update is not necessary.
-    $database = \Drupal::database();
-    $database->delete('cloudinary_storage')
-      ->condition('public_id', $database->escapeLike($public_id) . '%', 'LIKE')
+    // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+    // You will need to use `\Drupal\core\Database\Database::getConnection()` if you do not yet have access to the container here.
+    \Drupal::database()->delete('cloudinary_storage')
+      ->condition('public_id', db_like($public_id) . '%', 'LIKE')
       ->execute();
   }
 

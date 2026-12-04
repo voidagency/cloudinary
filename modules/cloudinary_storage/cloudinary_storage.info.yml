@@ -1,7 +1,7 @@
 name: 'Cloudinary Storage'
 description: 'The module provides stores information locally to reduce network requests and improve loading speed for uploaded Cloudinary files.'
 package: Cloudinary
-core_version_requirement: ^10.3 || ^11
+core_version_requirement: ^9.3 || ^10
 dependencies:
   - cloudinary:cloudinary_stream_wrapper
   - cloudinary:cloudinary
