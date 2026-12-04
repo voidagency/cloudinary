@@ -4,62 +4,57 @@ namespace Drupal\cloudinary_media_library_widget\Normalizer;
 
 use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\cloudinary_media_library_widget\Model\Context\Custom;
-use Symfony\Component\Serializer\Normalizer\PropertyNormalizer;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 /**
- * Asset normalizer.
+ * Denormalizes the asset data sent by the Cloudinary media library.
+ *
+ * The models are flat: each key of the data that matches a property of the
+ * model is copied to it, the "context" key apart (its custom part becomes a
+ * Custom object). The normalizer used to extend Symfony's PropertyNormalizer,
+ * which is final from Symfony 7 (Drupal 11) and needs symfony/property-access,
+ * not installed with Drupal core.
  */
-class AssetNormalizer extends PropertyNormalizer {
+class AssetNormalizer implements DenormalizerInterface {
 
   /**
-   * Class name which is supported by the normalizer.
-   *
-   * @var string
+   * Classes denormalized by this normalizer.
    */
-  protected $supportedInterfaceOrClass = Asset::class;
-
-  /**
-   * {@inheritdoc}
-   */
-  protected $ignoredAttributes = ['context'];
+  private const SUPPORTED = [Asset::class, Custom::class];
 
   /**
    * {@inheritdoc}
    */
-  public function supportsDenormalization($data, $type, $format = NULL) {
-    return TRUE;
+  public function supportsDenormalization(mixed $data, string $type, ?string $format = NULL, array $context = []): bool {
+    return is_array($data) && in_array($type, self::SUPPORTED, TRUE);
   }
 
   /**
    * {@inheritdoc}
    */
-  public function supportsNormalization($data, $format = NULL) {
-    return FALSE;
+  public function getSupportedTypes(?string $format): array {
+    return array_fill_keys(self::SUPPORTED, TRUE);
   }
 
   /**
    * {@inheritdoc}
    */
-  public function normalize($object, $format = NULL, array $context = []) {
-    throw new \LogicException('This method should never be called.');
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function denormalize($data, $type, $format = NULL, array $context = []) {
-    /** @var \Drupal\cloudinary_media_library_widget\Model\Asset $cloudinary_asset */
-    $cloudinary_asset = parent::denormalize($data, $type, $format, $context);
-
-    if (isset($data['context']) && isset($data['context']['custom'])) {
-      /** @var \Drupal\cloudinary_media_library_widget\Model\Context\Custom $custom */
-      $custom = $this->denormalize($data['context']['custom'], Custom::class, $format, $context);
-
-      $cloudinary_asset->setDenormalizedCustom($custom);
+  public function denormalize(mixed $data, string $type, ?string $format = NULL, array $context = []): mixed {
+    $object = new $type();
+    $set = \Closure::bind(function (string $property, $value): void {
+      $this->{$property} = $value;
+    }, $object, $type);
+    foreach ($data as $property => $value) {
+      if ($property !== 'context' && property_exists($type, $property)) {
+        $set($property, $value);
+      }
     }
 
-    return $cloudinary_asset;
+    if ($object instanceof Asset && isset($data['context']['custom']) && is_array($data['context']['custom'])) {
+      $object->setDenormalizedCustom($this->denormalize($data['context']['custom'], Custom::class, $format, $context));
+    }
+
+    return $object;
   }
 
 }
-

@@ -5,6 +5,7 @@ namespace Drupal\cloudinary_video\Plugin\CloudinaryMedia;
 use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaBase;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaPluginInterface;
+use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 

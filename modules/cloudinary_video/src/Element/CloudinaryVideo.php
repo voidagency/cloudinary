@@ -6,7 +6,7 @@ use Cloudinary\Tag\VideoTag;
 use Cloudinary\Transformation\CommonTransformation;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Cache\Cache;
-use Drupal\Core\Render\Element\RenderElement;
+use Drupal\Core\Render\Element\RenderElementBase;
 use Drupal\Core\Render\Markup;
 
 /**
@@ -37,7 +37,7 @@ use Drupal\Core\Render\Markup;
  *
  * @RenderElement("cloudinary_video")
  */
-class CloudinaryVideo extends RenderElement {
+class CloudinaryVideo extends RenderElementBase {
 
   /**
    * {@inheritdoc}

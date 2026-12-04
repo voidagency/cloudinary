@@ -2,7 +2,7 @@
 
 namespace Drupal\cloudinary_media_library_widget\Element;
 
-use Drupal\Core\Render\Element\RenderElement;
+use Drupal\Core\Render\Element\RenderElementBase;
 
 /**
  * Provides a render element to render cloudinary image.
@@ -33,7 +33,7 @@ use Drupal\Core\Render\Element\RenderElement;
  *
  * @RenderElement("cloudinary_image")
  */
-class CloudinaryImage extends RenderElement {
+class CloudinaryImage extends RenderElementBase {
 
   /**
    * {@inheritdoc}

@@ -1,7 +1,7 @@
 name: 'Cloudinary Stream Wrapper'
 description: 'The module provides stream wrappers to access Cloudinary files with read or write method.'
 package: Cloudinary
-core_version_requirement: ^9.3 || ^10
+core_version_requirement: ^10.3 || ^11
 dependencies:
   - cloudinary:cloudinary
   - cloudinary:cloudinary_sdk

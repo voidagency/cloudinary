@@ -2,7 +2,7 @@ name: 'Cloudinary video'
 description: 'The module provides a Cloudinary video integration.'
 package: Cloudinary
 type: module
-core_version_requirement: ^9.3 || ^10
+core_version_requirement: ^10.3 || ^11
 configure: cloudinary_sdk.settings
 dependencies:
   - cloudinary:cloudinary_media_library_widget

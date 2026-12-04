@@ -2,7 +2,7 @@ name: 'Cloudinary media library widget'
 description: 'The module provides a cloudinary media library widget.'
 package: Cloudinary
 type: module
-core_version_requirement: ^9.3 || ^10
+core_version_requirement: ^10.3 || ^11
 configure: cloudinary_sdk.settings
 dependencies:
   - cloudinary:cloudinary_sdk
