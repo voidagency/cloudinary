@@ -24,7 +24,7 @@ class CloudinaryStorageDb extends CloudinaryStorage {
       );
 
       \Drupal::database()->merge('cloudinary_storage')
-        ->key(array('public_id' => $data['public_id']))
+        ->keys(['public_id' => $data['public_id']])
         ->fields($data)
         ->execute();
     }
