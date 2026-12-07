@@ -375,9 +375,9 @@ class CloudinaryStreamWrapper implements StreamWrapperInterface {
    */
   static public function getMimeType($uri, $mapping = NULL) {
     if (!isset($mapping)) {
-      // The default file map, defined in file.mimetypes.inc is quite big.
-      // We only load it when necessary.
-      $mapping = \Drupal::service('file.mime_type.guesser')->guess($uri);
+      // Core guesser: MimeTypeGuesser::guess() no longer exists since
+      // Drupal 10, guessMimeType() exists in Drupal 10 and 11.
+      return \Drupal::service('file.mime_type.guesser')->guessMimeType($uri) ?? 'application/octet-stream';
     }
 
     $extension = '';
