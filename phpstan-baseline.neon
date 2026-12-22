@@ -1,0 +1,31 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: modules/cloudinary_media_library_widget/src/Plugin/CloudinaryMediaBase.php
+
+		-
+			message: '#^Class Drupal\\cloudinary_media_library_widget\\Plugin\\Field\\FieldWidget\\CloudinaryMediaLibraryWidget extends @internal class Drupal\\media_library\\Plugin\\Field\\FieldWidget\\MediaLibraryWidget\.$#'
+			identifier: classExtendsInternalClass.classExtendsInternalClass
+			count: 1
+			path: modules/cloudinary_media_library_widget/src/Plugin/Field/FieldWidget/CloudinaryMediaLibraryWidget.php
+
+		-
+			message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
+			identifier: globalDrupalDependencyInjection.useDependencyInjection
+			count: 5
+			path: modules/cloudinary_storage/modules/cloudinary_storage_db/src/CloudinaryStorageDb.php
+
+		-
+			message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
+			identifier: globalDrupalDependencyInjection.useDependencyInjection
+			count: 2
+			path: modules/cloudinary_stream_wrapper/src/CloudinaryStreamWrapperServiceProvider.php
+
+		-
+			message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
+			identifier: globalDrupalDependencyInjection.useDependencyInjection
+			count: 1
+			path: src/Plugin/ImageEffect/CloudinaryCrop.php

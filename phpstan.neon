@@ -1,0 +1,14 @@
+# Static analysis run by the CI (.github/workflows/ci.yml), from the root of a
+# Drupal project that requires this module (drupal/core-dev brings phpstan,
+# phpstan-drupal and the deprecation rules).
+# Level 0 with the deprecation rules: calls to APIs removed in the next Drupal
+# major fail the build. Findings that predate the CI are in the baseline.
+includes:
+  - phpstan-baseline.neon
+
+parameters:
+  level: 0
+  paths:
+    - .
+  excludePaths:
+    - .github (?)
