@@ -2,22 +2,23 @@
 
 namespace Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMedia;
 
+use Drupal\cloudinary_media_library_widget\Attribute\CloudinaryMedia;
 use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaBase;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Defines a Cloudinary media file plugin.
- *
- * @CloudinaryMedia(
- *   id = "cloudinary_file",
- *   label = @Translation("Cloudinary File"),
- *   resource_type = "raw"
- * )
  */
+#[CloudinaryMedia(
+  id: 'cloudinary_file',
+  label: new TranslatableMarkup('Cloudinary File'),
+  resource_type: 'raw',
+)]
 class CloudinaryFile extends CloudinaryMediaBase implements CloudinaryMediaPluginInterface {
 
   /**
@@ -122,7 +123,7 @@ class CloudinaryFile extends CloudinaryMediaBase implements CloudinaryMediaPlugi
 
     /** @var \Drupal\file\FileInterface $file */
     $file = $this->entityTypeManager->getStorage('file')->create([
-      'filename' => $this->fileSystem->basename($uri),
+      'filename' => basename($uri),
       'uri' => $uri,
       'filemime' => $this->mimeTypeGuesser->guessMimeType($uri),
       'filesize' => $asset->getBytes(),

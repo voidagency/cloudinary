@@ -2,22 +2,23 @@
 
 namespace Drupal\cloudinary_video\Plugin\CloudinaryMedia;
 
+use Drupal\cloudinary_media_library_widget\Attribute\CloudinaryMedia;
 use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaBase;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 
 /**
  * Defines a Cloudinary video plugin.
- *
- * @CloudinaryMedia(
- *   id = "cloudinary_video",
- *   label = @Translation("Cloudinary Video"),
- *   resource_type = "video"
- * )
  */
+#[CloudinaryMedia(
+  id: 'cloudinary_video',
+  label: new TranslatableMarkup('Cloudinary Video'),
+  resource_type: 'video',
+)]
 class CloudinaryVideo extends CloudinaryMediaBase implements CloudinaryMediaPluginInterface {
 
   /**
@@ -40,7 +41,7 @@ class CloudinaryVideo extends CloudinaryMediaBase implements CloudinaryMediaPlug
   /**
    * {@inheritdoc}
    */
-  public function createMedia(Asset $asset, string $bundle, FileInterface $file = NULL): MediaInterface {
+  public function createMedia(Asset $asset, string $bundle, ?FileInterface $file = NULL): MediaInterface {
     if ($media = $this->findMedia($asset, $bundle)) {
       return $media;
     }
