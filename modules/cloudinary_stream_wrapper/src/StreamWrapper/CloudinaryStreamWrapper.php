@@ -69,6 +69,15 @@ class CloudinaryStreamWrapper implements StreamWrapperInterface {
   protected $resource = NULL;
 
   /**
+   * The stream context, set by PHP when it opens the stream.
+   *
+   * Declared so that PHP 8.2+ does not create a dynamic property.
+   *
+   * @var resource|null
+   */
+  public $context;
+
+  /**
    * Returns the type of stream wrapper.
    *
    * @return int
@@ -98,9 +107,14 @@ class CloudinaryStreamWrapper implements StreamWrapperInterface {
    * Load Cloudinary PHP SDK & initialize Cloudinary configuration.
    */
   public function __construct() {
-    if (!Configuration::instance()) {
-      $cloudinaryConfig = cloudinary_sdk_config_load();
-      Configuration::instance(['cloud' => $cloudinaryConfig]);
+    // cloudinary_sdk configures the SDK on each HTTP request only. Outside a
+    // request (Drush, cron, queue), configure it from the module settings when
+    // it is not configured yet.
+    if (empty(Configuration::instance()->cloud->cloudName)) {
+      $config = cloudinary_sdk_config_load();
+      if ($config) {
+        cloudinary_sdk_init($config);
+      }
     }
   }
 
