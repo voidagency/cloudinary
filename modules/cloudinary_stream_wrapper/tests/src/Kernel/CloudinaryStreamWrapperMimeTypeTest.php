@@ -4,12 +4,16 @@ namespace Drupal\Tests\cloudinary_stream_wrapper\Kernel;
 
 use Drupal\cloudinary_stream_wrapper\StreamWrapper\CloudinaryStreamWrapper;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Guesses the MIME type sent to Cloudinary when a file is written.
  *
  * @group cloudinary
  */
+#[Group('cloudinary')]
+#[RunTestsInSeparateProcesses]
 class CloudinaryStreamWrapperMimeTypeTest extends KernelTestBase {
 
   /**

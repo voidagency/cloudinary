@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Cloudinary info hooks that count their calls, for the memory cache tests.
+ */
+
+use Drupal\Core\Session\AnonymousUserSession;
+
+/**
+ * Implements hook_cloudinary_storage_info().
+ */
+function cloudinary_memory_cache_test_cloudinary_storage_info() {
+  $GLOBALS['cloudinary_memory_cache_test_calls']['storage']++;
+
+  return [
+    'test_storage' => ['class' => AnonymousUserSession::class],
+    'missing_class' => ['class' => 'Drupal\cloudinary_memory_cache_test\Missing'],
+  ];
+}
+
+/**
+ * Implements hook_cloudinary_stream_wrapper_transformation().
+ */
+function cloudinary_memory_cache_test_cloudinary_stream_wrapper_transformation() {
+  $GLOBALS['cloudinary_memory_cache_test_calls']['transformation']++;
+
+  return [
+    'image_scale' => ['callback' => 'cloudinary_memory_cache_test_scale'],
+    'missing_callback' => ['callback' => 'cloudinary_memory_cache_test_missing'],
+  ];
+}
+
+/**
+ * Transformation callback of the image_scale effect.
+ */
+function cloudinary_memory_cache_test_scale(array $effect, array $tmp_effect, array $resource) {
+  $GLOBALS['cloudinary_memory_cache_test_calls']['scale']++;
+
+  return [
+    'type' => CLOUDINARY_STREAM_WRAPPER_TRANSFORMATION_NEW,
+    'data' => ['width' => $effect['data']['width'], 'crop' => 'scale'],
+  ];
+}

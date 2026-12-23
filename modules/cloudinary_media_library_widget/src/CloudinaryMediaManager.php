@@ -2,12 +2,12 @@
 
 namespace Drupal\cloudinary_media_library_widget;
 
+use Drupal\cloudinary_media_library_widget\Attribute\CloudinaryMedia;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaPluginInterface;
 use Drupal\cloudinary_media_library_widget\Plugin\Exception\CloudinaryMediaNotFoundException;
 use Drupal\Core\Cache\CacheBackendInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
-use Drupal\cloudinary_media_library_widget\Annotation\CloudinaryMedia;
 
 /**
  * Cloudinary media plugin manager.
@@ -31,7 +31,8 @@ class CloudinaryMediaManager extends DefaultPluginManager implements CloudinaryM
       $namespaces,
       $module_handler,
       CloudinaryMediaPluginInterface::class,
-      CloudinaryMedia::class
+      CloudinaryMedia::class,
+      'Drupal\cloudinary_media_library_widget\Annotation\CloudinaryMedia'
     );
     $this->alterInfo('cloudinary_media_info');
     $this->setCacheBackend($cache_backend, 'cloudinary_media_info_plugins');

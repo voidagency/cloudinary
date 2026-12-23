@@ -21,7 +21,7 @@ class CloudinaryMediaNotFoundException extends \Exception {
    *
    * @see \Exception
    */
-  public function __construct($type, $message = '', $code = 0, \Exception $previous = NULL) {
+  public function __construct($type, $message = '', $code = 0, ?\Exception $previous = NULL) {
     if (empty($message)) {
       $message = sprintf("Cloudinary media with resource type '%s' was not found.", $type);
     }

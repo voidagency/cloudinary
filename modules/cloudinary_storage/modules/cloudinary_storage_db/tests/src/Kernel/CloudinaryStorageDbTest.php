@@ -4,12 +4,16 @@ namespace Drupal\Tests\cloudinary_storage_db\Kernel;
 
 use Drupal\cloudinary_storage_db\CloudinaryStorageDb;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Saves, updates, loads and deletes resources in the database storage.
  *
  * @group cloudinary
  */
+#[Group('cloudinary')]
+#[RunTestsInSeparateProcesses]
 class CloudinaryStorageDbTest extends KernelTestBase {
 
   /**
