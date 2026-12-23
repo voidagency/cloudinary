@@ -6,3 +6,11 @@ services:
   cloudinary_stream_wrapper.service_provider:
     class: Drupal\cloudinary_stream_wrapper\CloudinaryStreamWrapperServiceProvider
     arguments: ['@service_container']
+  # Memory cache of the image style transformations, for the request (replaces
+  # drupal_static(), deprecated in drupal:11.5.0).
+  cache.cloudinary_stream_wrapper_memory:
+    class: Drupal\Core\Cache\MemoryCache\MemoryCacheInterface
+    tags:
+      - { name: cache.bin.memory, default_backend: cache.backend.memory.memory }
+    factory: ['@cache_factory', 'get']
+    arguments: [cloudinary_stream_wrapper_memory]

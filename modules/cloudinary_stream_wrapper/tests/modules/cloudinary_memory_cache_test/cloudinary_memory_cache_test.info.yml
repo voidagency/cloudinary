@@ -1,0 +1,6 @@
+name: 'Cloudinary memory cache test'
+description: 'Implements the Cloudinary info hooks and counts their calls.'
+package: Testing
+type: module
+dependencies:
+  - cloudinary:cloudinary_stream_wrapper
