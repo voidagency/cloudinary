@@ -10,14 +10,14 @@ class Custom {
   /**
    * Description (alt)
    *
-   * @var string|NULL
+   * @var string|null
    */
   protected $alt = NULL;
 
   /**
    * Title (caption).
    *
-   * @var string|NULL
+   * @var string|null
    */
   protected $caption = NULL;
 

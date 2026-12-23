@@ -1,0 +1,9 @@
+# Deprecations of other contrib modules, not of this one: added to the ignore
+# patterns of core (core/.deprecation-ignore.txt) by the CI, on Drupal ^11.
+# Format: https://www.drupal.org/node/3285162
+
+# video_embed_field (required by cloudinary_video): annotations, provider
+# manager without attribute discovery, return types of its classes.
+%^Using @\w+ annotation for plugin with ID (video_embed_field|VideoEmbedValidation) is deprecated%
+%^Not supporting attribute discovery in Drupal\\video_embed_field\\%
+%Do the same in (implementation|child class) "Drupal\\video_embed_field\\[^"]+"%

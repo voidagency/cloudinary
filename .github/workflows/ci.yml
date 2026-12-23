@@ -102,6 +102,14 @@ jobs:
         if: matrix.phpstan
         working-directory: drupal
         run: vendor/bin/phpstan analyse --no-progress -c web/modules/contrib/cloudinary/phpstan.neon
+      - name: Deprecations of other contrib modules ignored
+        if: matrix.phpstan
+        working-directory: drupal
+        # Patterns of core, then those of .github/deprecation-ignore.txt: only
+        # the deprecations of this module fail the build.
+        run: |
+          cat web/core/.deprecation-ignore.txt ../module/.github/deprecation-ignore.txt > "$RUNNER_TEMP/deprecation-ignore.txt"
+          echo "DRUPAL_DEPRECATION_FILTER_CONFIG={\"projectIgnoreFile\": \"$RUNNER_TEMP/deprecation-ignore.txt\"}" >> "$GITHUB_ENV"
       - name: PHPUnit (Unit, Kernel)
         working-directory: drupal
         # Absolute path of the configuration: with PHPUnit 10 (Drupal 10), the

@@ -8,32 +8,30 @@
 /**
  * Convert image effect cloudinary_crop to cloudinary style.
  */
-function cloudinary_transformation_cloudinary_crop($effect, $exist_effect, $resource)
-{
-    $data = cloudinary_prepare_transformation($effect['data'], false);
-    /**
-     * We check to see if a crop value has been set in the effect array and if so we set it to the $crop variable.
-     */
-    if ($effect['data']['crop'] != null) {
-        $crop = $effect['data']['crop'];
-    } else {
-        $crop = null;
+function cloudinary_transformation_cloudinary_crop($effect, $exist_effect, $resource) {
+  $data = cloudinary_prepare_transformation($effect['data'], FALSE);
+  // We check to see if a crop value has been set in the effect array and if
+  // so we set it to the $crop variable.
+  if ($effect['data']['crop'] != NULL) {
+    $crop = $effect['data']['crop'];
+  }
+  else {
+    $crop = NULL;
+  }
+  if (isset($data['multiple'])) {
+    unset($data['multiple']);
+    $new_data = ['type' => CLOUDINARY_STREAM_WRAPPER_TRANSFORMATION_MULTIPLE, 'data' => []];
+    foreach ($data as $d) {
+      $new_data['data'][] = cloudinary_transformation_image($d);
     }
-    if (isset($data['multiple'])) {
-        unset($data['multiple']);
-        $new_data = array('type' => CLOUDINARY_STREAM_WRAPPER_TRANSFORMATION_MULTIPLE, 'data' => array());
-        foreach ($data as $d) {
-            $new_data['data'][] = cloudinary_transformation_image($d);
-        }
-        return $new_data;
-    }
-    return cloudinary_transformation_image($data, $crop);
+    return $new_data;
+  }
+  return cloudinary_transformation_image($data, $crop);
 }
 
 /**
  * Apply named transformation to an image.
  */
-function cloudinary_transformation_cloudinary_named_transformation($effect, $exist_effect, $resource)
-{
+function cloudinary_transformation_cloudinary_named_transformation($effect, $exist_effect, $resource) {
   return cloudinary_transformation_image($effect['data']);
 }

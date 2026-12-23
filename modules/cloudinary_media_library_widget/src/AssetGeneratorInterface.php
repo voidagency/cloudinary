@@ -53,7 +53,7 @@ interface AssetGeneratorInterface {
    * @return array|null
    *   Returns a renderable array of asset or NULL if nothing to render.
    */
-  public function renderAsset(string $value, string $raw_transformation = NULL): ?array;
+  public function renderAsset(string $value, ?string $raw_transformation = NULL): ?array;
 
   /**
    * Get base tag to manipulate and render later.

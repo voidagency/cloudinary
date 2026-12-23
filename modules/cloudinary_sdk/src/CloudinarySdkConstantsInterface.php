@@ -26,4 +26,5 @@ interface CloudinarySdkConstantsInterface {
    * Flag for dealing with "CLOUDINARY SDK for PHP" loaded.
    */
   const CLOUDINARY_SDK_LOADED = 2;
+
 }

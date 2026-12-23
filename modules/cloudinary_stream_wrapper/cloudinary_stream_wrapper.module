@@ -112,7 +112,8 @@ function cloudinary_stream_wrapper_form_cloudinary_sdk_settings_alter(&$form, $f
         '@folder' => "{$folder['path']} [cloudinary.{$folder['path']}]",
       ]);
     }
-  } catch (\Exception $e) {
+  }
+  catch (\Exception $e) {
   }
 
   $form['folders'] = [
@@ -598,7 +599,7 @@ function cloudinary_stream_wrapper_remote_image_info($url, $filesize = FALSE) {
     if ($filesize) {
       $meta = stream_get_meta_data($handle);
       if (is_array($meta['wrapper_data'])) {
-        $headers = isset($meta['wrapper_data']['headers']) ? $meta['wrapper_data']['headers'] : $meta['wrapper_data'];
+        $headers = $meta['wrapper_data']['headers'] ?? $meta['wrapper_data'];
       }
       elseif (is_object($meta['wrapper_data']) && isset($meta['wrapper_data']->stream_headers)) {
         $headers = $meta['wrapper_data']->stream_headers;
@@ -639,7 +640,7 @@ function cloudinary_stream_wrapper_remote_image_info($url, $filesize = FALSE) {
 /**
  * Logging error messages.
  *
- * @param $message string
+ * @param string $message
  *   Error message.
  * @param array $options
  *   Message options.

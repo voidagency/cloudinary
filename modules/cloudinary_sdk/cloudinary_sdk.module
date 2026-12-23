@@ -114,7 +114,6 @@ function cloudinary_sdk_help($route_name) {
   ];
   $api_image = $renderer->render($api);
 
-
   $output = '';
   $url = Url::fromUri('http://www.cloudinary.com/');
   $url_console = Url::fromUri('http://www.cloudinary.com/console');
