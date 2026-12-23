@@ -55,8 +55,8 @@ class CloudinaryNamedTransformation extends ConfigurableImageEffectBase {
       '#type' => 'textfield',
       '#title' => $this->t('Named transformation'),
       '#description' => $this->t('Read more at <a href="@api-doc">the Cloudinary documentation</a>.', [
-          '@api-doc' => 'https://cloudinary.com/documentation/image_transformations#named_transformations',
-        ]
+        '@api-doc' => 'https://cloudinary.com/documentation/image_transformations#named_transformations',
+      ]
       ),
       '#default_value' => $this->configuration['transformation'],
       '#required' => TRUE,

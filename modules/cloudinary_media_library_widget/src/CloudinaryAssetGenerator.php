@@ -56,7 +56,7 @@ class CloudinaryAssetGenerator implements AssetGeneratorInterface {
   /**
    * {@inheritdoc}
    */
-  public function renderAsset(string $value, string $raw_transformation = NULL): ?array {
+  public function renderAsset(string $value, ?string $raw_transformation = NULL): ?array {
     try {
       $info = $this->parseValue($value);
     }
@@ -86,7 +86,7 @@ class CloudinaryAssetGenerator implements AssetGeneratorInterface {
    * @return array
    *   Renderable array with image element build.
    */
-  protected function renderImage(array $info, string $raw_transformation = NULL): array {
+  protected function renderImage(array $info, ?string $raw_transformation = NULL): array {
     return [
       '#type' => 'cloudinary_image',
       '#public_id' => $info['public_id'],
@@ -104,7 +104,7 @@ class CloudinaryAssetGenerator implements AssetGeneratorInterface {
    * @return array
    *   Renderable array with video element build.
    */
-  protected function renderVideo(array $info, string $raw_transformation = NULL): array {
+  protected function renderVideo(array $info, ?string $raw_transformation = NULL): array {
     return [
       '#type' => 'cloudinary_video',
       '#public_id' => $info['public_id'],

@@ -80,9 +80,9 @@ class Asset {
   protected $bytes;
 
   /**
-   * Duration
+   * Duration.
    *
-   * @var int|NULL
+   * @var int|null
    */
   protected $duration;
 
@@ -117,21 +117,21 @@ class Asset {
   /**
    * Created by.
    *
-   * @var string|NULL
+   * @var string|null
    */
   protected $created_by;
 
   /**
    * Uploaded by.
    *
-   * @var string|NULL
+   * @var string|null
    */
   protected $uploaded_by;
 
   /**
    * Custom context.
    *
-   * @var Custom|NULL
+   * @var \Drupal\cloudinary_media_library_widget\Model\Context\Custom|null
    */
   protected $denormalizedCustom = NULL;
 

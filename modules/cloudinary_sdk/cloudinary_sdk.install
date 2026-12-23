@@ -26,7 +26,7 @@ function cloudinary_sdk_requirements($phase) {
     return $requirements;
   }
 
-  list($status, $version, $error_message) = cloudinary_sdk_check(TRUE);
+  [$status, $version, $error_message] = cloudinary_sdk_check(TRUE);
   $r = [
     'severity' => REQUIREMENT_OK,
     'title' => t('Cloudinary'),

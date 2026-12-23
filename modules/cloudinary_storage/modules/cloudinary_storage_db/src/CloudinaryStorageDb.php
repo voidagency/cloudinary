@@ -1,4 +1,5 @@
 <?php
+
 namespace Drupal\cloudinary_storage_db;
 
 use Drupal\cloudinary_storage\CloudinaryStorage;
@@ -12,16 +13,17 @@ use Drupal\cloudinary_storage\CloudinaryStorage;
  * Implements cloudinary storage with database.
  */
 class CloudinaryStorageDb extends CloudinaryStorage {
+
   /**
    * Create or update cloudinary file resource into db.
    */
-  protected function save($resource = array()) {
+  protected function save($resource = []) {
     if (isset($resource['public_id']) && !empty($resource['mode'])) {
-      $data = array(
+      $data = [
         'public_id' => $resource['public_id'],
         'mode' => $resource['mode'],
         'metadata' => serialize($resource),
-      );
+      ];
 
       \Drupal::database()->merge('cloudinary_storage')
         ->keys(['public_id' => $data['public_id']])
@@ -34,7 +36,7 @@ class CloudinaryStorageDb extends CloudinaryStorage {
    * Delete cloudinary file resource from db.
    */
   protected function delete($public_id) {
-    // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+    // @todo Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
     // You will need to use `\Drupal\core\Database\Database::getConnection()` if you do not yet have access to the container here.
     \Drupal::database()->delete('cloudinary_storage')
       ->condition('public_id', $public_id)
@@ -57,9 +59,9 @@ class CloudinaryStorageDb extends CloudinaryStorage {
    * Load cloudinary file resource from db.
    */
   protected function load($public_id) {
-    $resource = array();
+    $resource = [];
 
-    // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+    // @todo Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
     // You will need to use `\Drupal\core\Database\Database::getConnection()` if you do not yet have access to the container here.
     $result = \Drupal::database()->select('cloudinary_storage', 'cs')
       ->fields('cs')
@@ -79,7 +81,7 @@ class CloudinaryStorageDb extends CloudinaryStorage {
    * Clear all resources data from db.
    */
   public function clear() {
-    // TODO: Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
+    // @todo Drupal Rector Notice: Please delete the following comment after you've made any necessary changes.
     // You will need to use `\Drupal\core\Database\Database::getConnection()` if you do not yet have access to the container here.
     \Drupal::database()->query('TRUNCATE {cloudinary_storage}');
   }
