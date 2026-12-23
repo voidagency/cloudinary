@@ -2,3 +2,11 @@ services:
   cloudinary_storage:
     class: Drupal\cloudinary_storage_db\CloudinaryStorage
     #arguments: [@service_container]
+  # Memory cache of cloudinary_storage_info(), for the request (replaces
+  # drupal_static(), deprecated in drupal:11.5.0).
+  cache.cloudinary_storage_memory:
+    class: Drupal\Core\Cache\MemoryCache\MemoryCacheInterface
+    tags:
+      - { name: cache.bin.memory, default_backend: cache.backend.memory.memory }
+    factory: ['@cache_factory', 'get']
+    arguments: [cloudinary_storage_memory]

@@ -1,0 +1,6 @@
+name: 'Cloudinary media annotation test'
+description: 'Declares a Cloudinary media plugin with the legacy annotation.'
+package: Testing
+type: module
+dependencies:
+  - cloudinary:cloudinary_media_library_widget

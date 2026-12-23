@@ -4,6 +4,8 @@ namespace Drupal\Tests\cloudinary_stream_wrapper\Kernel;
 
 use Cloudinary\Configuration\Configuration;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Native PHP access to cloudinary:// outside an HTTP request (Drush, cron).
@@ -14,6 +16,8 @@ use Drupal\KernelTests\KernelTestBase;
  *
  * @group cloudinary
  */
+#[Group('cloudinary')]
+#[RunTestsInSeparateProcesses]
 class CloudinaryStreamWrapperNativeTest extends KernelTestBase {
 
   /**

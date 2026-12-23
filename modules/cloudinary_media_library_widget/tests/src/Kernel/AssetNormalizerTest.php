@@ -4,6 +4,8 @@ namespace Drupal\Tests\cloudinary_media_library_widget\Kernel;
 
 use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\Serializer\Exception\ExceptionInterface;
 
 /**
@@ -15,6 +17,8 @@ use Symfony\Component\Serializer\Exception\ExceptionInterface;
  *
  * @group cloudinary
  */
+#[Group('cloudinary')]
+#[RunTestsInSeparateProcesses]
 class AssetNormalizerTest extends KernelTestBase {
 
   /**

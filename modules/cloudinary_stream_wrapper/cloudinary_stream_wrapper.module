@@ -484,7 +484,10 @@ function cloudinary_stream_wrapper_get_folders($path = '', $options = []) {
  * Convert drupal image style to Cloudinary transformation.
  */
 function cloudinary_stream_wrapper_transformation($style_name, $resource) {
-  $transformations = &drupal_static(__FUNCTION__, []);
+  // Kept for the request in the memory cache bin of the module, as
+  // drupal_static() did (deprecated in drupal:11.5.0).
+  $cache = \Drupal::cache('cloudinary_stream_wrapper_memory');
+  $transformations = $cache->get(__FUNCTION__)->data ?? [];
 
   if (!isset($transformations[$style_name])) {
     $effects = cloudinary_stream_wrapper_transformation_info();
@@ -535,6 +538,7 @@ function cloudinary_stream_wrapper_transformation($style_name, $resource) {
     }
 
     $transformations[$style_name] = $transformation;
+    $cache->set(__FUNCTION__, $transformations);
   }
 
   return $transformations[$style_name] ?? FALSE;
@@ -546,26 +550,30 @@ function cloudinary_stream_wrapper_transformation($style_name, $resource) {
  * @see hook_cloudinary_stream_wrapper_transformation()
  */
 function cloudinary_stream_wrapper_transformation_info() {
-  $effects = &drupal_static(__FUNCTION__);
+  // Kept for the request in the memory cache bin of the module, as
+  // drupal_static() did (deprecated in drupal:11.5.0).
+  $cache = \Drupal::cache('cloudinary_stream_wrapper_memory');
+  if ($cached = $cache->get(__FUNCTION__)) {
+    return $cached->data;
+  }
 
-  if (!isset($effects)) {
-    $effects = \Drupal::moduleHandler()
-      ->invokeAll('cloudinary_stream_wrapper_transformation');
-    // Support alter, so that other modules can modify exist settings.
-    \Drupal::moduleHandler()
-      ->alter('cloudinary_stream_wrapper_transformation', $effects);
+  $effects = \Drupal::moduleHandler()
+    ->invokeAll('cloudinary_stream_wrapper_transformation');
+  // Support alter, so that other modules can modify exist settings.
+  \Drupal::moduleHandler()
+    ->alter('cloudinary_stream_wrapper_transformation', $effects);
 
-    foreach ($effects as $key => $process) {
-      // Load extra process file.
-      if (isset($process['file']) && file_exists($process['file'])) {
-        include_once $process['file'];
-      }
+  foreach ($effects as $key => $process) {
+    // Load extra process file.
+    if (isset($process['file']) && file_exists($process['file'])) {
+      include_once $process['file'];
+    }
 
-      if (!isset($process['callback']) || !function_exists($process['callback'])) {
-        unset($effects[$key]);
-      }
+    if (!isset($process['callback']) || !function_exists($process['callback'])) {
+      unset($effects[$key]);
     }
   }
+  $cache->set(__FUNCTION__, $effects);
 
   return $effects;
 }

@@ -19,20 +19,24 @@ define('CLOUDINARY_STORAGE_REMOVE', 'remove');
  * Get all valid cloudinary storage info by hook_cloudinary_storage_info().
  */
 function cloudinary_storage_info() {
-  $storages = &drupal_static(__FUNCTION__);
+  // Kept for the request in the memory cache bin of the module, as
+  // drupal_static() did (deprecated in drupal:11.5.0).
+  $cache = \Drupal::cache('cloudinary_storage_memory');
+  if ($cached = $cache->get(__FUNCTION__)) {
+    return $cached->data;
+  }
 
-  if (!isset($storages)) {
-    $storages = \Drupal::moduleHandler()->invokeAll('cloudinary_storage_info');
+  $storages = \Drupal::moduleHandler()->invokeAll('cloudinary_storage_info');
 
-    // Support alter, so that other modules can modify exist settings.
-    \Drupal::moduleHandler()->alter('cloudinary_storage_info', $storages);
+  // Support alter, so that other modules can modify exist settings.
+  \Drupal::moduleHandler()->alter('cloudinary_storage_info', $storages);
 
-    foreach ($storages as $key => $process) {
-      if (!isset($process['class']) || !class_exists($process['class'])) {
-        unset($storages[$key]);
-      }
+  foreach ($storages as $key => $process) {
+    if (!isset($process['class']) || !class_exists($process['class'])) {
+      unset($storages[$key]);
     }
   }
+  $cache->set(__FUNCTION__, $storages);
 
   return $storages;
 }

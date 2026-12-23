@@ -4,12 +4,16 @@ namespace Drupal\Tests\cloudinary_storage_db\Kernel;
 
 use Drupal\cloudinary_storage_db\CloudinaryStorageDb;
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Saves, updates, loads and deletes resources in the database storage.
  *
  * @group cloudinary
  */
+#[Group('cloudinary')]
+#[RunTestsInSeparateProcesses]
 class CloudinaryStorageDbTest extends KernelTestBase {
 
   /**
@@ -59,6 +63,25 @@ class CloudinaryStorageDbTest extends KernelTestBase {
 
     $loaded->resourceUpdate(FALSE);
     $this->assertSame([], (new CloudinaryStorageDb('folder/image', FALSE))->getResource());
+  }
+
+  /**
+   * Uninstalling the module removes the stored resources with their table.
+   *
+   * Drupal 8+ never calls hook_disable(): the stored data goes with the
+   * schema of the module on uninstall.
+   */
+  public function testUninstallRemovesStoredResources(): void {
+    (new CloudinaryStorageDb([
+      'public_id' => 'folder/image',
+      'format' => 'jpg',
+      'mode' => CLOUDINARY_STREAM_WRAPPER_FILE,
+    ]))->resourceUpdate();
+    $this->assertTrue(\Drupal::database()->schema()->tableExists('cloudinary_storage'));
+
+    $this->container->get('module_installer')->uninstall(['cloudinary_storage_db']);
+
+    $this->assertFalse(\Drupal::database()->schema()->tableExists('cloudinary_storage'));
   }
 
 }
