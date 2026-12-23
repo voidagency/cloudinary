@@ -7,7 +7,6 @@ use Drupal\cloudinary_media_library_widget\Model\Asset;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaBase;
 use Drupal\cloudinary_media_library_widget\Plugin\CloudinaryMediaPluginInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
 use Drupal\media\MediaInterface;
 
@@ -50,7 +49,7 @@ class CloudinaryVideo extends CloudinaryMediaBase implements CloudinaryMediaPlug
     $media_data = [
       'bundle' => $bundle,
       'name' => $asset->getPublicId(),
-      $field_name => $asset->getAssetUri($asset),
+      $field_name => $this->getSourceFieldValue($asset, $bundle),
     ];
 
     /** @var \Drupal\media\MediaInterface $media */
@@ -58,6 +57,43 @@ class CloudinaryVideo extends CloudinaryMediaBase implements CloudinaryMediaPlug
     $media->save();
 
     return $media;
+  }
+
+  /**
+   * Builds the source field value of the media for the asset.
+   *
+   * A media type whose source field is a file field (video_file source, as
+   * in the Vactory profile) takes a file entity on the asset URI. Any other
+   * source field (video_embed_field) takes the asset URI.
+   *
+   * @param \Drupal\cloudinary_media_library_widget\Model\Asset $asset
+   *   Cloudinary asset.
+   * @param string $bundle
+   *   The media bundle name.
+   *
+   * @return string|int
+   *   The file ID or the asset URI.
+   */
+  protected function getSourceFieldValue(Asset $asset, string $bundle) {
+    $uri = $asset->getAssetUri($asset);
+
+    /** @var \Drupal\media\MediaTypeInterface $media_type */
+    $media_type = $this->entityTypeManager->getStorage('media_type')->load($bundle);
+    $definition = $media_type->getSource()->getSourceFieldDefinition($media_type);
+    if ($definition->getSetting('target_type') !== 'file') {
+      return $uri;
+    }
+
+    /** @var \Drupal\file\FileInterface $file */
+    $file = $this->entityTypeManager->getStorage('file')->create([
+      'uid' => \Drupal::currentUser()->id(),
+      'filename' => basename(explode('://', $uri)[1]),
+      'uri' => $uri,
+      'status' => 1,
+    ]);
+    $file->save();
+
+    return $file->id();
   }
 
 }
