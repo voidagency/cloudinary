@@ -53,7 +53,10 @@ function hook_cloudinary_stream_wrapper_resource_rename(array $src_resource, arr
     [$dst_path, $dst_file] = $dst_storage->resourceUpdate();
 
     if ($src_path !== FALSE && $src_path == $dst_path) {
-      $src_storage->folderUpdate($src_path, [CLOUDINARY_STORAGE_NEW => $dst_file, CLOUDINARY_STORAGE_REMOVE => $src_file]);
+      $src_storage->folderUpdate($src_path, [
+        CLOUDINARY_STORAGE_NEW => $dst_file,
+        CLOUDINARY_STORAGE_REMOVE => $src_file,
+      ]);
     }
     else {
       if ($src_path !== FALSE) {

@@ -6,12 +6,12 @@ use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\DependencyInjection\ServiceProviderInterface;
 
 /**
- *
+ * Registers a stream wrapper for each folder of the module settings.
  */
 class CloudinaryStreamWrapperServiceProvider implements ServiceProviderInterface {
 
   /**
-   *
+   * {@inheritdoc}
    */
   public function register(ContainerBuilder $container) {
     if (\Drupal::hasContainer()) {
@@ -22,7 +22,8 @@ class CloudinaryStreamWrapperServiceProvider implements ServiceProviderInterface
       if (!empty($folders)) {
         foreach ($folders as $folder) {
           // $wrappers['cloudinary.' . $folder] = $base;
-          // $wrappers['cloudinary.' . $folder]['name'] .= ' (/' . $folder . ')';
+          // $wrappers['cloudinary.' . $folder]['name'] .= ' (/' . $folder
+          // . ')';
           $container->register('stream_wrapper.cloudinary.' . $folder, 'Drupal\cloudinary_stream_wrapper\StreamWrapper\CloudinaryStreamWrapper')
             ->addTag('stream_wrapper', ['scheme' => $folder]);
         }

@@ -10,9 +10,8 @@
  */
 function cloudinary_transformation_cloudinary_crop($effect, $exist_effect, $resource) {
   $data = cloudinary_prepare_transformation($effect['data'], FALSE);
-  /**
-   * We check to see if a crop value has been set in the effect array and if so we set it to the $crop variable.
-   */
+  // We check to see if a crop value has been set in the effect array and if
+  // so we set it to the $crop variable.
   if ($effect['data']['crop'] != NULL) {
     $crop = $effect['data']['crop'];
   }

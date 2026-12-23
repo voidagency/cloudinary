@@ -28,4 +28,10 @@ parameters:
 			message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
 			identifier: globalDrupalDependencyInjection.useDependencyInjection
 			count: 1
+			path: modules/cloudinary_video/src/Plugin/CloudinaryMedia/CloudinaryVideo.php
+
+		-
+			message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
+			identifier: globalDrupalDependencyInjection.useDependencyInjection
+			count: 1
 			path: src/Plugin/ImageEffect/CloudinaryCrop.php
