@@ -58,10 +58,15 @@ jobs:
           # Drupal 10, still accepted by core_version_requirement: the last
           # maintained minor. Older minors (10.3, 10.4) are blocked by
           # Composer's security advisories policy, which stays on.
+          # One advisory is ignored, by ID: GHSA-pw57-w545-279f (HTMX
+          # attributes in the XSS filter, SA-CORE-2026-011) lists every
+          # version below 11.3.14, while Drupal 10 ships no HTMX; it blocks
+          # all of 10.6.x.
           - drupal: '~10.6.0'
             php: '8.3'
             phpstan: false
             phpunit-args: ''
+            ignore-advisories: '{"PKSA-jny8-frgs-hf8q": "GHSA-pw57-w545-279f: HTMX, absent from Drupal 10."}'
     env:
       SIMPLETEST_DB: sqlite://localhost//tmp/drupal-test.sqlite
       SIMPLETEST_BASE_URL: http://localhost
@@ -82,6 +87,10 @@ jobs:
           composer config minimum-stability dev
           composer config prefer-stable true
           composer config --no-plugins allow-plugins true
+          if [ -n '${{ matrix.ignore-advisories }}' ]; then
+            jq --argjson ids '${{ matrix.ignore-advisories }}' '.config.policy.advisories."ignore-id" = $ids' composer.json > composer.json.new
+            mv composer.json.new composer.json
+          fi
           # A copy (no symlink): Drupal and PHPUnit see the module as a
           # regular contrib module. The version is fixed: the checkout of a
           # pull request is a detached HEAD.
