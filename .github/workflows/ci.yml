@@ -104,4 +104,6 @@ jobs:
         run: vendor/bin/phpstan analyse --no-progress -c web/modules/contrib/cloudinary/phpstan.neon
       - name: PHPUnit (Unit, Kernel)
         working-directory: drupal
-        run: vendor/bin/phpunit -c web/core/phpunit.xml.dist ${{ matrix.phpunit-args }} web/modules/contrib/cloudinary
+        # Absolute path of the configuration: with PHPUnit 10 (Drupal 10), the
+        # tests run in separate processes reread it from another directory.
+        run: vendor/bin/phpunit -c "$PWD/web/core/phpunit.xml.dist" ${{ matrix.phpunit-args }} web/modules/contrib/cloudinary
