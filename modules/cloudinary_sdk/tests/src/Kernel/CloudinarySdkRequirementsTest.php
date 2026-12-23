@@ -38,6 +38,11 @@ class CloudinarySdkRequirementsTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->installConfig(['cloudinary_sdk']);
+    // Schema version recorded as the module installer does: before Drupal
+    // 11.2, the status report loads the .install file (and its
+    // hook_requirements()) of the modules that have one.
+    $this->container->get('update.update_hook_registry')
+      ->setInstalledVersion('cloudinary_sdk', \Drupal::CORE_MINIMUM_SCHEMA_VERSION);
   }
 
   /**
